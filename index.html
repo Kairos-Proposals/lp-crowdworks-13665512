@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | KALOS Webサイトリニューアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,500;1,9..144,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A4A;
+    --navy-deep:#121D33;
+    --cream:#F4EDE4;
+    --paper:#FBF8F3;
+    --rose:#E3A8A1;
+    --sage:#9CAF88;
+    --gold:#D4A843;
+    --ink:#2A2622;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.85;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;height:1px;
+    background:currentColor;
+    display:inline-block;
+  }
+
+  /* ===== TOP MINI BAR ===== */
+  .topbar{
+    background:var(--navy-deep);
+    color:var(--cream);
+    text-align:center;
+    font-size:12px;
+    letter-spacing:0.18em;
+    padding:10px 10px;
+    text-transform:uppercase;
+  }
+  .topbar span{color:var(--gold);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 12% 22%, rgba(227,168,161,0.22) 0%, transparent 9%),
+      radial-gradient(circle at 85% 15%, rgba(212,168,67,0.18) 0%, transparent 10%),
+      radial-gradient(circle at 75% 70%, rgba(156,175,136,0.18) 0%, transparent 12%),
+      radial-gradient(circle at 25% 85%, rgba(227,168,161,0.14) 0%, transparent 10%),
+      linear-gradient(165deg, var(--navy) 0%, #223756 55%, #2b4066 100%);
+    color:var(--cream);
+    display:flex;
+    align-items:center;
+    padding:120px 0 100px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-120px;right:-120px;
+    width:340px;height:340px;
+    border-radius:50%;
+    border:1px solid rgba(244,237,228,0.18);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-160px;left:-80px;
+    width:280px;height:280px;
+    border-radius:50%;
+    border:1px solid rgba(244,237,228,0.12);
+  }
+  .hero-inner{position:relative;z-index:2;}
+  .hero .eyebrow{color:var(--gold);margin-bottom:28px;}
+  .hero h1{
+    font-size:clamp(34px,6vw,64px);
+    line-height:1.35;
+    max-width:760px;
+    margin-bottom:28px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--rose);
+  }
+  .hero p.lead{
+    font-size:clamp(14px,1.6vw,17px);
+    max-width:520px;
+    color:rgba(244,237,228,0.82);
+    margin-bottom:44px;
+    font-weight:300;
+  }
+  .brand-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    border:1px solid rgba(244,237,228,0.35);
+    border-radius:999px;
+    padding:10px 22px 10px 14px;
+    font-size:13px;
+    letter-spacing:0.08em;
+  }
+  .brand-tag .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--gold);
+  }
+
+  /* zigzag tag divider */
+  .zigzag{
+    height:46px;
+    width:100%;
+    background:var(--cream);
+    clip-path:polygon(0% 0%,4% 100%,8% 0%,12% 100%,16% 0%,20% 100%,24% 0%,28% 100%,32% 0%,36% 100%,40% 0%,44% 100%,48% 0%,52% 100%,56% 0%,60% 100%,64% 0%,68% 100%,72% 0%,76% 100%,80% 0%,84% 100%,88% 0%,92% 100%,96% 0%,100% 100%,100% 0%);
+    position:relative;z-index:3;
+    margin-top:-2px;
+  }
+
+  /* ===== SECTION 2 : UNDERSTANDING ===== */
+  .understanding{
+    background:var(--cream);
+    padding:90px 0 100px;
+  }
+  .u-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.3fr;
+    gap:60px;
+    align-items:start;
+  }
+  .u-mark{
+    font-family:'Fraunces',serif;
+    font-size:120px;
+    font-style:italic;
+    color:var(--rose);
+    line-height:0.8;
+    opacity:0.85;
+  }
+  .u-mark small{
+    display:block;
+    font-size:14px;
+    font-family:'Jost',sans-serif;
+    font-style:normal;
+    color:var(--navy);
+    letter-spacing:0.2em;
+    margin-top:18px;
+    text-transform:uppercase;
+  }
+  .understanding h2{
+    font-size:clamp(24px,3.4vw,34px);
+    color:var(--navy);
+    margin-bottom:26px;
+    line-height:1.55;
+  }
+  .understanding p{
+    font-size:15px;
+    color:#453f38;
+    max-width:620px;
+    margin-bottom:20px;
+  }
+  .pill-row{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:30px;
+  }
+  .pill{
+    font-size:12.5px;
+    padding:8px 16px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid rgba(27,42,74,0.14);
+    color:var(--navy);
+    letter-spacing:0.03em;
+  }
+
+  /* ===== SECTION 3 : VALUES ===== */
+  .values{
+    background:var(--paper);
+    padding:100px 0;
+  }
+  .section-head{
+    text-align:center;
+    max-width:680px;
+    margin:0 auto 70px;
+  }
+  .section-head .eyebrow{color:var(--gold);justify-content:center;margin-bottom:18px;}
+  .section-head .eyebrow::before{display:none;}
+  .section-head h2{
+    font-size:clamp(26px,3.6vw,36px);
+    color:var(--navy);
+    line-height:1.5;
+  }
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .card{
+    background:#fff;
+    border:1px solid rgba(27,42,74,0.08);
+    border-radius:18px;
+    padding:38px 30px 34px;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 40px -20px rgba(27,42,74,0.25);
+  }
+  .card h3{
+    font-size:19px;
+    color:var(--navy);
+    margin:22px 0 14px;
+    line-height:1.5;
+  }
+  .card p{
+    font-size:13.6px;
+    color:#5a5349;
+  }
+  /* icon shapes */
+  .icon{width:52px;height:52px;position:relative;}
+  .icon-ring{border:3px solid var(--gold);border-radius:50%;}
+  .icon-ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--gold);opacity:0.25;}
+  .icon-tag{
+    width:46px;height:46px;border-radius:10px 10px 10px 0;
+    background:var(--rose);
+    transform:rotate(45deg);
+    position:relative;
+  }
+  .icon-tag::after{
+    content:"";position:absolute;top:8px;left:8px;
+    width:9px;height:9px;border-radius:50%;background:#fff;
+  }
+  .icon-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);
+    gap:5px;width:48px;height:48px;
+  }
+  .icon-grid span{background:var(--sage);border-radius:4px;}
+  .icon-grid span:nth-child(2){background:var(--navy);}
+  .icon-grid span:nth-child(3){background:var(--navy);}
+  .icon-grid span:nth-child(4){background:var(--sage);}
+  .icon-wave{width:52px;height:30px;position:relative;overflow:hidden;}
+  .icon-wave::before{
+    content:"";position:absolute;width:70px;height:70px;left:-10px;top:-50px;
+    border:3px solid var(--gold);border-radius:45%;
+    animation:none;
+  }
+  .icon-diamond{
+    width:40px;height:40px;background:var(--navy);
+    transform:rotate(45deg);margin:6px;
+  }
+
+  /* ===== SECTION 4 : PROCESS ===== */
+  .process{
+    background:var(--navy);
+    color:var(--cream);
+    padding:100px 0 110px;
+    position:relative;
+  }
+  .process .section-head h2{color:var(--cream);}
+  .process .section-head p{color:rgba(244,237,228,0.7);margin-top:14px;font-size:14px;}
+  .timeline{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+    margin-top:20px;
+  }
+  .step{
+    text-align:center;
+    position:relative;
+    padding-top:10px;
+  }
+  .step-num{
+    width:50px;height:50px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    margin:0 auto 20px;
+    background:rgba(244,237,228,0.08);
+    border:1px solid rgba(244,237,228,0.3);
+  }
+  .step:nth-child(1) .step-num{color:var(--rose);border-color:var(--rose);}
+  .step:nth-child(2) .step-num{color:var(--gold);border-color:var(--gold);}
+  .step:nth-child(3) .step-num{color:var(--sage);border-color:var(--sage);}
+  .step:nth-child(4) .step-num{color:var(--rose);border-color:var(--rose);}
+  .step:nth-child(5) .step-num{color:var(--gold);border-color:var(--gold);}
+  .step h4{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:15.5px;
+    margin-bottom:10px;
+  }
+  .step p{
+    font-size:12.5px;
+    color:rgba(244,237,228,0.65);
+  }
+  .step::after{
+    content:"";
+    position:absolute;
+    top:25px;left:calc(50% + 40px);
+    width:calc(100% - 50px);
+    height:1px;
+    background:rgba(244,237,228,0.25);
+  }
+  .step:last-child::after{display:none;}
+  .budget-note{
+    margin-top:60px;
+    text-align:center;
+    font-size:13.5px;
+    color:rgba(244,237,228,0.75);
+    border-top:1px solid rgba(244,237,228,0.18);
+    padding-top:34px;
+  }
+  .budget-note b{color:var(--gold);font-weight:500;}
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:linear-gradient(160deg,#223756,var(--navy) 70%);
+    color:var(--cream);
+    text-align:center;
+    padding:110px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .closing::before{
+    content:"";
+    position:absolute;
+    width:400px;height:400px;
+    border-radius:50%;
+    border:1px solid rgba(244,237,228,0.12);
+    top:-200px;left:50%;transform:translateX(-50%);
+  }
+  .closing h2{
+    font-size:clamp(26px,4vw,42px);
+    margin-bottom:22px;
+    position:relative;z-index:2;
+  }
+  .closing h2 em{color:var(--rose);font-style:italic;}
+  .closing p{
+    max-width:520px;margin:0 auto 42px;
+    color:rgba(244,237,228,0.78);
+    font-size:14.5px;
+    position:relative;z-index:2;
+  }
+  .cta-btn{
+    display:inline-block;
+    padding:18px 48px;
+    border:1px solid var(--gold);
+    border-radius:999px;
+    font-size:13.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    position:relative;z-index:2;
+    transition:all .3s ease;
+  }
+  .cta-btn:hover{
+    background:var(--gold);
+    color:var(--navy-deep);
+  }
+  footer{
+    background:var(--navy-deep);
+    color:rgba(244,237,228,0.5);
+    text-align:center;
+    font-size:12px;
+    padding:26px 10px;
+    letter-spacing:0.08em;
+  }
+
+  @media(max-width:860px){
+    .u-grid{grid-template-columns:1fr;gap:30px;}
+    .u-mark{font-size:90px;}
+    .card-grid{grid-template-columns:repeat(2,1fr);}
+    .timeline{grid-template-columns:1fr;gap:34px;text-align:left;}
+    .step{display:flex;align-items:flex-start;gap:18px;text-align:left;padding-top:0;}
+    .step-num{margin:0;flex-shrink:0;}
+    .step::after{display:none;}
+  }
+  @media(max-width:560px){
+    .card-grid{grid-template-columns:1fr;}
+    .hero{padding:140px 0 90px;}
+    .wrap{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">Kairos <span>Proposal</span> for KALOS Web Renewal Project</div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Kairos からのご提案</div>
+      <h1>小さな服に、<br><em>大きな</em>美意識を。</h1>
+      <p class="lead">
+        KALOSはギリシャ語で「美」を意味します。海外発のキッズブランドが持つ繊細な世界観を、
+        そのままECという器に注ぎ込む。私たちKairosは、そのための設計図を描かせていただきたいと考えています。
+      </p>
+      <div class="brand-tag">
+        <span class="dot"></span>
+        KALOS 様 Webサイトリニューアル ご提案書
+      </div>
+    </div>
+  </section>
+  <div class="zigzag"></div>
+
+  <!-- ===== SECTION 2 ===== -->
+  <section class="understanding">
+    <div class="wrap u-grid">
+      <div class="u-mark">
+        “
+        <small>Our Reading</small>
+      </div>
+      <div>
+        <h2>ラグジュアリーなキッズブランドほど、<br>ECの「余白」の扱いが難しい。</h2>
+        <p>
+          募集内容を拝見し、今回のご依頼が単なる「ECサイト構築」ではないと感じました。
+          海外ブランドの服には、サイズ表記ひとつ、写真の見せ方ひとつに文化的な前提があります。
+          それを日本のユーザーに違和感なく、かつブランドの気品を損なわずに伝える——
+          これはテンプレートのShopifyテーマをそのまま使うだけでは実現できません。
+        </p>
+        <p>
+          また「歓迎スキル」として予約販売・入荷待ち機能への言及があったことから、
+          海外発注・入荷サイクルという、キッズ・セレクト系ブランド特有の運用課題にも
+          向き合っていらっしゃるのだと理解しました。デザインの美しさと、運用のしやすさ。
+          その両立こそが、今回最も大切なテーマだと考えています。
+        </p>
+        <div class="pill-row">
+          <span class="pill">ブランド世界観の翻訳</span>
+          <span class="pill">エディトリアル導線</span>
+          <span class="pill">在庫・予約運用</span>
+          <span class="pill">PC/SP両対応</span>
+          <span class="pill">Shopifyカスタム構築</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3 ===== -->
+  <section class="values">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What We Offer</div>
+        <h2>Kairosが、KALOS様に<br>ご提供できること</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="icon icon-ring"></div>
+          <h3>Shopifyテーマの<br>本格カスタマイズ</h3>
+          <p>既存テーマの改修実績をもとに、ブランドの世界観を崩さずにコード単位で調整。見た目だけでなく表示速度・運用性も設計します。</p>
+        </div>
+        <div class="card">
+          <div class="icon icon-tag"></div>
+          <h3>アパレルならではの<br>エディトリアルデザイン</h3>
+          <p>写真を主役にしたレイアウト設計。余白・グリッド比率・タイポグラフィで、海外ブランドらしい上質な余韻をつくります。</p>
+        </div>
+        <div class="card">
+          <div class="icon icon-grid"><span></span><span></span><span></span><span></span></div>
+          <h3>EC運営基盤の構築</h3>
+          <p>商品登録・カテゴリ設計・在庫管理・決済設定まで、公開後すぐに運用いただけるかたちで整備します。</p>
+        </div>
+        <div class="card">
+          <div class="icon icon-wave"></div>
+          <h3>予約販売・入荷待ち<br>アプリの選定支援</h3>
+          <p>海外発注特有のタイムラグに対応するアプリ選定・導線設計もご相談可能。無理のない運用フローを一緒に組み立てます。</p>
+        </div>
+        <div class="card">
+          <div class="icon icon-diamond"></div>
+          <h3>PC・スマホ、<br>どちらも主役の設計</h3>
+          <p>モバイル購入が中心のキッズ・ファッションECにおいて、スマホ体験を起点にしたレスポンシブ設計を行います。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4 ===== -->
+  <section class="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Process</div>
+        <h2>ご提案からリリースまでの流れ</h2>
+        <p>まずはZoomで30分ほど、現状のサイトとブランドの想いをお聞かせください。</p>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h4>ヒアリング</h4>
+          <p>Zoomにて現状の課題・ブランドの方向性をお伺いします。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h4>設計・デザイン提案</h4>
+          <p>ワイヤーフレームとデザインコンセプトをご提示します。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h4>Shopify構築</h4>
+          <p>テーマカスタマイズ・商品登録・決済/在庫設定を実装します。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h4>確認・調整</h4>
+          <p>PC/スマホ双方での表示を確認しながら細部を仕上げます。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">05</div>
+          <h4>公開・運用引き継ぎ</h4>
+          <p>公開後の運用方法もドキュメント化してお渡しします。</p>
+        </div>
+      </div>
+      <div class="budget-note">
+        想定予算 <b>150,000円〜200,000円</b> の範囲内で収まるよう、初回ご提案時にスコープを一緒に調整いたします。
+        制作期間の目安は、ヒアリングから公開まで約<b>3〜5週間</b>です。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING ===== -->
+  <section class="closing">
+    <div class="wrap">
+      <h2>その服の<em>美しさ</em>を、<br>画面の中でも守りたい。</h2>
+      <p>
+        まずは実績のご紹介とあわせて、KALOS様のブランドについてお話を伺う
+        30分だけのお時間をいただけませんか。無理なご提案はいたしません。
+      </p>
+      <a href="#" class="cta-btn">メッセージでZoomのご相談をする</a>
+    </div>
+  </section>
+
+  <footer>Kairos — Web制作・システム開発チーム</footer>
+
+</body>
+</html>
